@@ -1,0 +1,39 @@
+{
+  "name": "cps_default_search",
+  "database": "cps_search_pov",
+  "collectionName": "cps_transactions",
+  "mappings": {
+    "dynamic": false,
+    "fields": {
+      "ownerCustomerAccountId": [{ "type": "token" }, { "type": "string" }],
+      "customerAccountId": [{ "type": "token" }, { "type": "string" }],
+      "uuid": [{ "type": "token" }, { "type": "string" }],
+      "orderKey": [{ "type": "token" }, { "type": "string" }],
+      "orderNumber": [{ "type": "token" }, { "type": "string" }],
+      "jobName": [{ "type": "autocomplete", "tokenization": "edgeGram", "minGrams": 2, "maxGrams": 15 }, { "type": "string" }],
+      "projectName": [{ "type": "string" }, { "type": "autocomplete", "tokenization": "edgeGram", "minGrams": 2, "maxGrams": 15 }],
+      "storeName": { "type": "string" },
+      "storeNumber": [{ "type": "token" }, { "type": "string" }],
+      "saleDate": { "type": "date" },
+      "orderUpdateTS": { "type": "date" },
+      "adCreateTime": { "type": "date" },
+      "adUpdateTime": { "type": "date" },
+      "actionType": { "type": "token" },
+      "creationType": { "type": "token" },
+      "transactionType": { "type": "token" },
+      "grossSaleAmount": { "type": "number", "representation": "double" },
+      "netTotalAmount": { "type": "number", "representation": "double" },
+      "lineItems": {
+        "type": "embeddedDocuments",
+        "fields": {
+          "skuDescription": { "type": "string" },
+          "skuNumber": [{ "type": "token" }, { "type": "string" }],
+          "omsId": [{ "type": "token" }, { "type": "string" }],
+          "deptNumber": [{ "type": "number", "representation": "double" }, { "type": "token" }],
+          "classNumber": { "type": "number", "representation": "double" },
+          "netTotalAmount": { "type": "number", "representation": "double" }
+        }
+      }
+    }
+  }
+}

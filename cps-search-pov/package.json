@@ -1,0 +1,31 @@
+{
+  "name": "cps-search-pov",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "POV: Atlas Search parity with Elasticsearch CPS workloads + throughput benchmarks",
+  "scripts": {
+    "data:generate": "node scripts/data/generate-transactions.mjs",
+    "db:indexes": "node scripts/data/ensure-db-indexes.mjs",
+    "benchmark:updates": "node scripts/benchmarks/update-throughput.mjs",
+    "benchmark:reads": "node scripts/benchmarks/search-read-latency.mjs",
+    "test:connectivity": "node tests/connectivity/mongo-ping.mjs",
+    "test:e2e": "node tests/e2e/scenarios-smoke.mjs",
+    "dev:api": "node backend/src/server.mjs",
+    "dev:ui": "npm run dev --prefix frontend",
+    "dev": "concurrently -n api,ui -c green,cyan \"npm run dev:api\" \"npm run dev:ui\"",
+    "build:ui": "npm run build --prefix frontend",
+    "start": "npm run build:ui && node backend/src/server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
